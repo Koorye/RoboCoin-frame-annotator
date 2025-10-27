@@ -1,0 +1,142 @@
+repo_id: 'realman/eval_v1_anno'
+video_backend: 'pyav'
+operators:
+  - type: 'position_operator'
+    name: 'position_left'
+    window_size: 1
+    state_key: 'observation.state'
+    xyz_range: [8, 11]
+
+  - type: 'position_operator'
+    name: 'position_right'
+    window_size: 1
+    state_key: 'observation.state'
+    xyz_range: [25, 28]
+
+  - type: 'angle_operator'
+    name: 'angle_left'
+    window_size: 1
+    state_key: 'observation.state'
+    rpy_range: [11, 17]
+
+  - type: 'angle_operator'
+    name: 'angle_right'
+    window_size: 1
+    state_key: 'observation.state'
+    rpy_range: [28, 34]
+
+  - type: 'gripper_operator'
+    name: 'gripper_left'
+    window_size: 1
+    state_key: 'observation.state'
+    gripper_indice: 7
+
+  - type: 'gripper_operator'
+    name: 'gripper_right'
+    window_size: 1
+    state_key: 'observation.state'
+    gripper_indice: 24
+
+  - type: 'position_rotation_operator'
+    name: 'position_aligned_left'
+    window_size: 1
+    position_key: 'position_left'
+    rotation_euler: [0, 0, 1.570795]
+
+  - type: 'position_rotation_operator'
+    name: 'position_aligned_right'
+    window_size: 1
+    position_key: 'position_right'
+    rotation_euler: [0, 0, 1.570795]
+
+  - type: 'movement_operator'
+    name: 'movement_left'
+    window_size: 3
+    position_key: 'position_aligned_left'
+
+  - type: 'movement_operator'
+    name: 'movement_right'
+    window_size: 3
+    position_key: 'position_aligned_right'
+
+  - type: 'velocity_operator'
+    name: 'velocity_left'
+    window_size: 1
+    movement_key: 'movement_left'
+
+  - type: 'velocity_operator'
+    name: 'velocity_right'
+    window_size: 1
+    movement_key: 'movement_right'
+
+  - type: 'acceleration_operator'
+    name: 'acceleration_left'
+    window_size: 2
+    velocity_key: 'velocity_left'
+
+  - type: 'acceleration_operator'
+    name: 'acceleration_right'
+    window_size: 2
+    velocity_key: 'velocity_right'
+
+  - type: 'gripper_movement_operator'
+    name: 'gripper_movement_left'
+    window_size: 3
+    gripper_key: 'gripper_left'
+
+  - type: 'gripper_movement_operator'
+    name: 'gripper_movement_right'
+    window_size: 3
+    gripper_key: 'gripper_right'
+
+  - type: 'gripper_summary_operator'
+    name: 'gripper_summary_left'
+    gripper_key: 'gripper_left'
+    threshold: 600
+
+  - type: 'gripper_summary_operator'
+    name: 'gripper_summary_right'
+    gripper_key: 'gripper_right'
+    threshold: 600
+
+  - type: 'movement_summary_operator'
+    name: 'movement_summary_left'
+    movement_key: 'movement_left'
+    threshold: 2e-3
+
+  - type: 'movement_summary_operator'
+    name: 'movement_summary_right'
+    movement_key: 'movement_right'
+    threshold: 2e-3
+
+  - type: 'gripper_movement_summary_operator'
+    name: 'gripper_movement_summary_left'
+    gripper_movement_key: 'gripper_movement_left'
+    threshold: 10
+
+  - type: 'gripper_movement_summary_operator'
+    name: 'gripper_movement_summary_right'
+    gripper_movement_key: 'gripper_movement_right'
+    threshold: 10
+
+  - type: 'velocity_summary_operator'
+    name: 'velocity_summary_left'
+    velocity_key: 'velocity_left'
+    slow_threshold: 2e-3
+    fast_threshold: 5e-3
+
+  - type: 'velocity_summary_operator'
+    name: 'velocity_summary_right'
+    velocity_key: 'velocity_right'
+    slow_threshold: 2e-3
+    fast_threshold: 5e-3
+
+  - type: 'acceleration_summary_operator'
+    name: 'acceleration_summary_left'
+    acceleration_key: 'acceleration_left'
+    threshold: 2e-3
+
+  - type: 'acceleration_summary_operator'
+    name: 'acceleration_summary_right'
+    acceleration_key: 'acceleration_right'
+    threshold: 2e-3

@@ -1,0 +1,3 @@
+draccus==0.10.0
+imageio==2.37.0
+pyarrow==21.0.0
