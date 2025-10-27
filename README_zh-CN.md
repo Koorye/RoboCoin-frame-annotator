@@ -1,8 +1,10 @@
-# RoboCoin-frame-annotator
+# RoboCoin帧级标注工具
+
+[English](README.md) | [中文](README_zh-CN.md)
 
 ## 概述
 
-RoboCoin-frame-annotator 是一个用于处理机器人操作数据集的标注工具。它通过一系列可配置的算子（Operators）从原始数据中提取、计算和生成各种标注信息，如位置、角度、速度、加速度等物理量及其语义描述
+RoboCoin-frame-annotator是一个用于处理机器人操作数据集的帧级标注工具。它通过一系列可配置的算子（Operators）从原始数据中提取、计算和生成各种标注信息，如位置、角度、速度、加速度等物理量及其语义描述
 
 核心功能：
 - 可配置算子流：用户可以通过配置文件定义一系列算子及其参数，灵活调整标注流程
