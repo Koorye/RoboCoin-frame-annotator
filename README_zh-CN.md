@@ -156,141 +156,142 @@ pip install -r requirements.txt
     repo_id: 'realman/eval_v1_anno'
     video_backend: 'pyav'
     operators:
+    <!-- 提取左手位置，索引8~11 -->
     - type: 'position_operator'
         name: 'position_left'
         window_size: 1
         state_key: 'observation.state'
         xyz_range: [8, 11]
-
+    <!-- 提取右手位置，索引25~28 -->
     - type: 'position_operator'
         name: 'position_right'
         window_size: 1
         state_key: 'observation.state'
         xyz_range: [25, 28]
-
+    <!-- 提取左手角度，索引11~17，6D旋转矩阵，将保存为欧拉角 -->
     - type: 'angle_operator'
         name: 'angle_left'
         window_size: 1
         state_key: 'observation.state'
         rpy_range: [11, 17]
-
+    <!-- 提取右手角度，索引28~34，6D旋转矩阵，将保存为欧拉角 -->
     - type: 'angle_operator'
         name: 'angle_right'
         window_size: 1
         state_key: 'observation.state'
         rpy_range: [28, 34]
-
+    <!-- 提取左手夹爪状态，索引7 -->
     - type: 'gripper_operator'
         name: 'gripper_left'
         window_size: 1
         state_key: 'observation.state'
         gripper_indice: 7
-
+    <!-- 提取右手夹爪状态，索引24 -->
     - type: 'gripper_operator'
         name: 'gripper_right'
         window_size: 1
         state_key: 'observation.state'
         gripper_indice: 24
-
+    <!-- 将左手位置旋转为右手坐标系，围绕z轴正方向顺时针旋转90度 -->
     - type: 'position_rotation_operator'
         name: 'position_aligned_left'
         window_size: 1
         position_key: 'position_left'
         rotation_euler: [0, 0, 1.570795]
-
+    <!-- 将右手位置旋转为右手坐标系，围绕z轴正方向顺时针旋转90度 -->
     - type: 'position_rotation_operator'
         name: 'position_aligned_right'
         window_size: 1
         position_key: 'position_right'
         rotation_euler: [0, 0, 1.570795]
-
+    <!-- 根据左手对齐后的位置计算移动向量，窗口尺寸3表示计算过去3帧的差值 -->
     - type: 'movement_operator'
         name: 'movement_left'
         window_size: 3
         position_key: 'position_aligned_left'
-
+    <!-- 根据右手对齐后的位置计算移动向量，窗口尺寸3表示计算过去3帧的差值 -->
     - type: 'movement_operator'
         name: 'movement_right'
         window_size: 3
         position_key: 'position_aligned_right'
-
+    <!-- 根据左手移动向量计算速度 -->
     - type: 'velocity_operator'
         name: 'velocity_left'
         window_size: 1
         movement_key: 'movement_left'
-
+    <!-- 根据右手移动向量计算速度 -->
     - type: 'velocity_operator'
         name: 'velocity_right'
         window_size: 1
         movement_key: 'movement_right'
-
+    <!-- 根据左手速度计算加速度，窗口尺寸2表示计算过去2帧的差值 -->
     - type: 'acceleration_operator'
         name: 'acceleration_left'
         window_size: 2
         velocity_key: 'velocity_left'
-
+    <!-- 根据右手速度计算加速度，窗口尺寸2表示计算过去2帧的差值 -->
     - type: 'acceleration_operator'
         name: 'acceleration_right'
         window_size: 2
         velocity_key: 'velocity_right'
-
+    <!-- 根据左手夹爪状态计算夹爪变化量，窗口尺寸3表示计算过去3帧的差值 -->
     - type: 'gripper_movement_operator'
         name: 'gripper_movement_left'
         window_size: 3
         gripper_key: 'gripper_left'
-
+    <!-- 根据右手夹爪状态计算夹爪变化量，窗口尺寸3表示计算过去3帧的差值 -->
     - type: 'gripper_movement_operator'
         name: 'gripper_movement_right'
         window_size: 3
         gripper_key: 'gripper_right'
-
+    <!-- 生成左手夹爪状态摘要，大于等于600为打开，否则为关闭 -->
     - type: 'gripper_summary_operator'
         name: 'gripper_summary_left'
         gripper_key: 'gripper_left'
         threshold: 600
-
+    <!-- 生成右手夹爪状态摘要，大于等于600为打开，否则为关闭 -->
     - type: 'gripper_summary_operator'
         name: 'gripper_summary_right'
         gripper_key: 'gripper_right'
         threshold: 600
-
+    <!-- 生成左手移动方向摘要，小于2e-3为静止，大于阈值则根据方向分类 -->
     - type: 'movement_summary_operator'
         name: 'movement_summary_left'
         movement_key: 'movement_left'
         threshold: 2e-3
-
+    <!-- 生成右手移动方向摘要，小于2e-3为静止，大于阈值则根据方向分类 -->
     - type: 'movement_summary_operator'
         name: 'movement_summary_right'
         movement_key: 'movement_right'
         threshold: 2e-3
-
+    <!-- 生成左手夹爪动作摘要，变化量大于10为打开中，小于-10为关闭中，否则为保持 -->
     - type: 'gripper_movement_summary_operator'
         name: 'gripper_movement_summary_left'
         gripper_movement_key: 'gripper_movement_left'
         threshold: 10
-
+    <!-- 生成右手夹爪动作摘要，变化量大于10为打开中，小于-10为关闭中，否则为保持 -->
     - type: 'gripper_movement_summary_operator'
         name: 'gripper_movement_summary_right'
         gripper_movement_key: 'gripper_movement_right'
         threshold: 10
-
+    <!-- 生成左手速度状态摘要，小于2e-3为静止，介于2e-3和5e-3为慢速，大于5e-3为快速 -->
     - type: 'velocity_summary_operator'
         name: 'velocity_summary_left'
         velocity_key: 'velocity_left'
         slow_threshold: 2e-3
         fast_threshold: 5e-3
-
+    <!-- 生成右手速度状态摘要，小于2e-3为静止，介于2e-3和5e-3为慢速，大于5e-3为快速 -->
     - type: 'velocity_summary_operator'
         name: 'velocity_summary_right'
         velocity_key: 'velocity_right'
         slow_threshold: 2e-3
         fast_threshold: 5e-3
-
+    <!-- 生成左手加速度状态摘要，小于-2e-3为减速，大于2e-3为加速，否则为匀速 -->
     - type: 'acceleration_summary_operator'
         name: 'acceleration_summary_left'
         acceleration_key: 'acceleration_left'
         threshold: 2e-3
-
+    <!-- 生成右手加速度状态摘要，小于-2e-3为减速，大于2e-3为加速，否则为匀速 -->
     - type: 'acceleration_summary_operator'
         name: 'acceleration_summary_right'
         acceleration_key: 'acceleration_right'
